@@ -1,6 +1,7 @@
 #define BLYNK_PRINT Serial
 #define BLYNK_TEMPLATE_ID "TMPL31-B0A1t4"
 #define BLYNK_TEMPLATE_NAME "final wave"
+
 #include <WiFi.h>
 #include <WiFiClient.h>
 #include <BlynkSimpleEsp32.h>
@@ -61,7 +62,7 @@ void setup() {
   particleSensor.setup();
   particleSensor.setPulseAmplitudeRed(0x2F);
   particleSensor.setPulseAmplitudeGreen(0);
-  delay(1000);
+  delay(50);
 }
 
 
@@ -82,7 +83,7 @@ void loop() {
 
     display.setFont(u8g2_font_6x12_tr);
 
-    display.drawStr(18, 25, "PLACE FINGER");
+    display.drawStr(18, 25, "PLACE FINGER\nOn Sensor");
 
     char tempText[20];
 
@@ -92,7 +93,7 @@ void loop() {
 
     display.sendBuffer();
 
-    delay(100);
+    delay(50);
 
     return;
   }
